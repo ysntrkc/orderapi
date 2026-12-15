@@ -4,16 +4,20 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import http from 'http';
 import session from 'express-session';
-import expressSwagger from 'express-swagger-generator';
+import swaggerUi from 'swagger-ui-express';
 
 import routes from './routes';
-import options from './src/config/settings';
+import swaggerDocument from './src/config/swagger.json';
 const PORT = process.env.PORT || 3000;
 
 const app = express();
 const server = http.createServer(app);
 
-expressSwagger(app)(options);
+const swaggerSpec = { ...swaggerDocument, host: `${process.env.HOST}:${process.env.PORT}` };
+app.use('/api-docs.json', (_req, res) => res.json(swaggerSpec));
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(null, {
+	swaggerOptions: { url: '/api-docs.json', validatorUrl: null },
+}));
 
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -47,4 +51,5 @@ server.listen(PORT, () => {
 	console.log(`Server is running on port ${PORT}`);
 });
 
+export { server };
 export default app;

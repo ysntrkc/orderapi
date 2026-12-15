@@ -5,6 +5,7 @@
   "main": "api/index.js",
   "scripts": {
     "start": "nodemon --exec babel-node ./api/index.js",
+    "test:smoke": "node --require @babel/register --test test/smoke.test.js",
     "test": "sequelize db:migrate:undo:all --env 'test'&&sequelize db:migrate --env 'test'&&npx sequelize db:seed:all --env 'test'&&sequelize db:seed:all --env 'test' --seeders-path './api/src/seeders/test/'&&env-cmd -f ./env/test.env mocha --require @babel/register ./api/test/index.js --timeout 10000 --exit",
     "resetdb": "sequelize db:migrate:undo:all --env 'development'&&sequelize db:migrate --env 'development'&&npx sequelize db:seed:all --env 'development'&&sequelize db:seed:all --env 'development' --seeders-path './api/src/seeders/development/'"
   },
@@ -17,7 +18,7 @@
   "license": "ISC",
   "homepage": "https://github.com/ysntrkc/orderapi#readme",
   "dependencies": {
-    "bcrypt": "^5.1.1",
+    "bcrypt": "^6.0.0",
     "body-parser": "^1.20.0",
     "cookie-parser": "^1.4.6",
     "cors": "^2.8.5",
@@ -25,14 +26,13 @@
     "es5-ext": "^0.10.64",
     "express": "^4.19.2",
     "express-session": "^1.17.3",
-    "express-swagger-generator": "^1.1.17",
     "joi": "^17.9.2",
     "jsonwebtoken": "^9.0.2",
     "pg": "^8.8.0",
     "pg-hstore": "^2.3.4",
     "sequelize": "^6.23.1",
-    "sequelize-cli": "^6.4.1",
-    "validator": "^13.11.0"
+    "swagger-ui-express": "^5.0.1",
+    "validator": "^13.15.21"
   },
   "devDependencies": {
     "@babel/cli": "^7.18.10",
@@ -48,6 +48,7 @@
     "babel-loader": "^8.2.5",
     "env-cmd": "^10.1.0",
     "eslint": "^7.31.0",
-    "nodemon": "^3.1.0"
+    "nodemon": "^3.1.0",
+    "sequelize-cli": "^6.4.1"
   }
 }
