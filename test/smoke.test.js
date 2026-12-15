@@ -46,18 +46,45 @@ test('serves the Swagger 2.0 contract at the existing JSON URL', async () => {
 	assert.equal(spec.securityDefinitions.lang.name, 'lang');
 });
 
-test('serves Swagger UI with local assets at the existing docs URL', async () => {
-	const response = await fetch(`${baseUrl}/api-docs/`);
-	assert.equal(response.status, 200);
-	assert.match(await response.text(), /swagger-ui-bundle\.js/);
+[ '/api-docs', '/api-docs/' ].forEach(path => {
+	test(`serves Swagger UI and loads local assets from ${path} without a redirect`, async () => {
+		const pageUrl = `${baseUrl}${path}`;
+		const response = await fetch(pageUrl, { redirect: 'manual' });
+		assert.equal(response.status, 200);
+		assert.match(response.headers.get('content-type'), /^text\/html/);
+		const html = await response.text();
 
-	const bundle = await fetch(`${baseUrl}/api-docs/swagger-ui-bundle.js`);
-	assert.equal(bundle.status, 200);
-	await bundle.arrayBuffer();
+		for (const [ filename, contentType ] of [
+			[ 'swagger-ui.css', /^text\/css/ ],
+			[ 'swagger-ui-bundle.js', /javascript/ ],
+			[ 'swagger-ui-standalone-preset.js', /javascript/ ],
+			[ 'swagger-ui-init.js', /javascript/ ],
+		]) {
+			const assetPath = Array.from(html.matchAll(/(?:src|href)="([^"]+)"/g), match => match[1])
+				.find(value => value.endsWith(`/${filename}`));
+			assert.ok(assetPath, `${filename} is linked from ${path}`);
+			const asset = await fetch(new URL(assetPath, pageUrl), { redirect: 'manual' });
+			assert.equal(asset.status, 200, filename);
+			assert.match(asset.headers.get('content-type'), contentType, filename);
+			const body = await asset.text();
+			if (filename === 'swagger-ui-init.js') {
+				assert.match(body, /\/api-docs\.json/);
+			}
+		}
+	});
+});
 
-	const init = await fetch(`${baseUrl}/api-docs/swagger-ui-init.js`);
-	assert.equal(init.status, 200);
-	assert.match(await init.text(), /\/api-docs\.json/);
+[
+	[ 'GET', '/api-docs/does-not-exist' ],
+	[ 'GET', '/api-docs/does-not-exist/swagger-ui-init.js' ],
+	[ 'POST', '/api-docs/' ],
+	[ 'POST', '/api-docs/swagger-ui-init.js' ],
+].forEach(([ method, path ]) => {
+	test(`does not serve Swagger UI for ${method} ${path}`, async () => {
+		const response = await fetch(`${baseUrl}${path}`, { method, redirect: 'manual' });
+		assert.equal(response.status, 404);
+		await response.text();
+	});
 });
 
 test('bcrypt verifies existing $2a$ hashes and newly generated hashes', () => {
