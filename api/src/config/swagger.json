@@ -1,0 +1,772 @@
+{
+  "info": {
+    "description": "Order API",
+    "title": "ORDER API",
+    "version": "1.0.0"
+  },
+  "basePath": "/",
+  "consumes": [
+    "application/json",
+    "application/form-data"
+  ],
+  "produces": [
+    "application/json",
+    "application/xml",
+    "application/form-data"
+  ],
+  "schemes": [
+    "http",
+    "https"
+  ],
+  "securityDefinitions": {
+    "JWT": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "access-token",
+      "description": "Users are authorized with JWT"
+    },
+    "lang": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "lang",
+      "description": "Language"
+    }
+  },
+  "swagger": "2.0",
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "parameters": [
+          {
+            "name": "LoginUser",
+            "in": "body",
+            "description": null,
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/LoginUser"
+            }
+          }
+        ],
+        "description": "",
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success response"
+          },
+          "401": {
+            "description": "Invalid credentials"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "summary": "Login user"
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "parameters": [
+          {
+            "name": "RegisterUser",
+            "in": "body",
+            "description": null,
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RegisterUser"
+            }
+          }
+        ],
+        "description": "",
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success response"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "summary": "Register user"
+      }
+    },
+    "/auth/logout": {
+      "get": {
+        "parameters": [],
+        "description": "",
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success response"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "summary": "Logout user"
+      }
+    },
+    "/cart/add": {
+      "post": {
+        "parameters": [
+          {
+            "name": "CartItem",
+            "in": "body",
+            "description": null,
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CartItem"
+            }
+          }
+        ],
+        "description": "",
+        "tags": [
+          "Cart"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success response"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    },
+    "/cart": {
+      "get": {
+        "parameters": [],
+        "description": "",
+        "tags": [
+          "Cart"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success response"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    },
+    "/order": {
+      "post": {
+        "parameters": [],
+        "description": "",
+        "tags": [
+          "Order"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Create a new order"
+      },
+      "get": {
+        "parameters": [],
+        "description": "",
+        "tags": [
+          "Order"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Get order"
+      }
+    },
+    "/order/all": {
+      "get": {
+        "parameters": [],
+        "description": "",
+        "tags": [
+          "Order"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Get all orders"
+      }
+    },
+    "/order/{id}": {
+      "put": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": null,
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "status",
+            "in": "body",
+            "description": null,
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateStatus"
+            }
+          }
+        ],
+        "description": "",
+        "tags": [
+          "Order"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    },
+    "/permission": {
+      "post": {
+        "parameters": [
+          {
+            "name": "permission",
+            "in": "body",
+            "description": null,
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreatePermission"
+            }
+          }
+        ],
+        "description": "",
+        "tags": [
+          "Permission"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success message"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Create a new permission"
+      },
+      "get": {
+        "parameters": [],
+        "description": "",
+        "tags": [
+          "Permission"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Get all permissions"
+      }
+    },
+    "/product": {
+      "post": {
+        "parameters": [
+          {
+            "name": "product",
+            "in": "body",
+            "description": null,
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateProduct"
+            }
+          }
+        ],
+        "description": "",
+        "tags": [
+          "Product"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success message"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Create a new product"
+      },
+      "get": {
+        "parameters": [],
+        "description": "",
+        "tags": [
+          "Product"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Get all products"
+      }
+    },
+    "/product/stock/{id}": {
+      "put": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": null,
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "product",
+            "in": "body",
+            "description": null,
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateStock"
+            }
+          }
+        ],
+        "description": "",
+        "tags": [
+          "Product"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success message"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Update stock of a product"
+      }
+    },
+    "/product/{id}": {
+      "delete": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": null,
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "description": "",
+        "tags": [
+          "Product"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success message"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Delete a product"
+      }
+    },
+    "/role": {
+      "get": {
+        "parameters": [],
+        "description": "",
+        "tags": [
+          "Role"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Get all roles"
+      }
+    },
+    "/role/assign-permission": {
+      "post": {
+        "parameters": [
+          {
+            "name": "role",
+            "in": "body",
+            "description": null,
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AssignPermission"
+            }
+          }
+        ],
+        "description": "",
+        "tags": [
+          "Role"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success message"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Assign permission to role"
+      }
+    },
+    "/user/all": {
+      "get": {
+        "parameters": [],
+        "description": "",
+        "tags": [
+          "User"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Get all users"
+      }
+    },
+    "/user/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": null,
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "description": "",
+        "tags": [
+          "User"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Get user by id"
+      },
+      "delete": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": null,
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "description": "",
+        "tags": [
+          "User"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Delete user by id"
+      }
+    },
+    "/user": {
+      "put": {
+        "parameters": [
+          {
+            "name": "user",
+            "in": "body",
+            "description": null,
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateUser"
+            }
+          }
+        ],
+        "description": "",
+        "tags": [
+          "User"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Update user"
+      }
+    },
+    "/user/assign-role": {
+      "post": {
+        "parameters": [
+          {
+            "name": "user",
+            "in": "body",
+            "description": null,
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AssignRole"
+            }
+          }
+        ],
+        "description": "",
+        "tags": [
+          "User"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        },
+        "summary": "Assign role to user"
+      }
+    }
+  },
+  "definitions": {
+    "LoginUser": {
+      "required": [
+        "email",
+        "password"
+      ],
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": ""
+        },
+        "password": {
+          "type": "string",
+          "description": ""
+        },
+        "isRememberMe": {
+          "type": "boolean",
+          "description": ""
+        }
+      }
+    },
+    "RegisterUser": {
+      "required": [
+        "name",
+        "surname",
+        "email",
+        "username",
+        "password"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": ""
+        },
+        "surname": {
+          "type": "string",
+          "description": ""
+        },
+        "email": {
+          "type": "string",
+          "description": ""
+        },
+        "username": {
+          "type": "string",
+          "description": ""
+        },
+        "password": {
+          "type": "string",
+          "description": ""
+        }
+      }
+    },
+    "CartItem": {
+      "required": [
+        "product_id",
+        "quantity"
+      ],
+      "properties": {
+        "product_id": {
+          "type": "integer",
+          "description": ""
+        },
+        "quantity": {
+          "type": "integer",
+          "description": ""
+        }
+      }
+    },
+    "UpdateStatus": {
+      "required": [
+        "status_id"
+      ],
+      "properties": {
+        "status_id": {
+          "type": "integer",
+          "description": ""
+        }
+      }
+    },
+    "CreatePermission": {
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": ""
+        }
+      }
+    },
+    "CreateProduct": {
+      "required": [
+        "name",
+        "price",
+        "stock_quantity"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": ""
+        },
+        "price": {
+          "type": "number",
+          "description": ""
+        },
+        "stock_quantity": {
+          "type": "number",
+          "description": ""
+        }
+      }
+    },
+    "UpdateStock": {
+      "required": [
+        "stock_quantity"
+      ],
+      "properties": {
+        "stock_quantity": {
+          "type": "integer",
+          "description": ""
+        }
+      }
+    },
+    "AssignPermission": {
+      "required": [
+        "role_id",
+        "permission_id"
+      ],
+      "properties": {
+        "role_id": {
+          "type": "integer",
+          "description": ""
+        },
+        "permission_id": {
+          "type": "integer",
+          "description": ""
+        }
+      }
+    },
+    "UpdateUser": {
+      "required": [],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": ""
+        },
+        "surname": {
+          "type": "string",
+          "description": ""
+        },
+        "email": {
+          "type": "string",
+          "description": ""
+        },
+        "username": {
+          "type": "string",
+          "description": ""
+        }
+      }
+    },
+    "AssignRole": {
+      "required": [
+        "user_id",
+        "role_id"
+      ],
+      "properties": {
+        "user_id": {
+          "type": "integer",
+          "description": ""
+        },
+        "role_id": {
+          "type": "integer",
+          "description": ""
+        }
+      }
+    }
+  },
+  "responses": {},
+  "parameters": {},
+  "tags": [
+    {
+      "name": "Auth",
+      "description": ""
+    },
+    {
+      "name": "Cart",
+      "description": "Operations about cart"
+    },
+    {
+      "name": "Order",
+      "description": "Operations about order"
+    },
+    {
+      "name": "Permission",
+      "description": "Operations about permission"
+    },
+    {
+      "name": "Product",
+      "description": "Operations about product"
+    },
+    {
+      "name": "Role",
+      "description": "Operations about role"
+    },
+    {
+      "name": "User",
+      "description": "Operations about user"
+    }
+  ]
+}

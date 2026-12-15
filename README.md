@@ -1,58 +1,29 @@
 # OrderAPI
 
-## Description
+OrderAPI is an Express REST API for managing orders, backed by PostgreSQL.
 
-This is a Node.js-based RESTful API for managing orders. It uses the Express framework and PostgreSQL for data storage.
+## Local setup
 
-## Installation
+Use Node.js 22 or 24 with npm, and a local PostgreSQL instance.
 
-1. Clone the repository:
-
-```
+```sh
 git clone https://github.com/ysntrkc/orderapi.git
+cd orderapi
+npm ci
+cp .env.example .env
 ```
 
-2. Install dependencies:
+Before running the database commands, set `DB_PASS` and the other connection settings in `.env`. Generate separate `SESSION_SECRET` and `JWT_SECRET` values (for example, run `openssl rand -hex 32` once per secret). Keep `.env` out of Git.
 
-```
-npm install
-```
-
-3. Create database:
-
-```
+```sh
 npx sequelize-cli db:create
 npx sequelize-cli db:migrate
 npx sequelize-cli db:seed:all
-```
-
-4. Create .env file in the root directory and add the following:
-
-```
-PORT=3000
-NODE_ENV=development
-HOST=localhost
-
-SESSION_SECRET=<your-session-secret>
-JWT_SECRET=<your-jwt-secret>
-BCRYPT_ROUNDS=12
-
-SEQUELIZE_LOGGING=false
-
-DB_USER=postgres
-DB_PASS=postgres
-DB_NAME=orderapi
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DIALECT=postgres
-```
-
-1. Run the server:
-
-```
 npm start
 ```
 
-## Usage
+## API docs and checks
 
-You can see endpoints by running the server and going to `http://localhost:3000/api-docs/`.
+Swagger UI is at `http://localhost:3000/api-docs/`, and the Swagger 2.0 document is at `http://localhost:3000/api-docs.json`. Update `api/src/config/swagger.json` when the API contract changes; it is no longer generated from controller comments at startup.
+
+Run `npm run test:smoke` to check startup, `/health`, the docs, and bcrypt compatibility without a database. The legacy `npm test` script requires PostgreSQL and test files that are not checked into this repository.
